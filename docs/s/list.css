@@ -1,0 +1,6 @@
+#open { display: inline-block; background: #1f4270; color: #fff; padding: .7rem 1.4rem; border-radius: 12px;
+        text-decoration: none; font-weight: 600; }
+#open[hidden] { display: none; }
+h1, dt, dd { overflow-wrap: anywhere; }
+dl div { padding: .6rem 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); }
+dt { font-weight: 600; } dd { margin: 0; color: var(--muted); }
