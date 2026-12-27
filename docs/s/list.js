@@ -1,6 +1,7 @@
 "use strict";
 // The list is in the part of the address after "#", which browsers do not send to the server.
 // The format is written by ListLink.swift in the app. Sent links live forever: keep reading version 1.
+// Version 2 has cards in more than one language: "ru/" before the token is a Russian translation, none a Ukrainian one.
 const TEXTS = {
   en: {
     "title": "Word list",
@@ -35,9 +36,13 @@ async function unpack(payload) {
 
 function parse(text) {
   const [head, ...lines] = text.split("\n").map((line) => line.split("\t"));
-  if (head[0] !== "1" || head.length !== 2) throw new Error("not a list");
+  if (!["1", "2"].includes(head[0]) || head.length !== 2) throw new Error("not a list");
   const words = lines.filter((line) => line.length >= 2)
-    .map(([token, translation, headword]) => ({ headword: headword || token.replace(/^[pvm]:/, ""), translation }));
+    .map(([token, translation, headword]) => {
+      const isRussian = head[0] === "2" && token.startsWith("ru/");
+      const key = (isRussian ? token.slice(3) : token).replace(/^[pvm]:/, "");
+      return { headword: headword || key, translation, language: isRussian ? "ru" : "uk" };
+    });
   if (!words.length) throw new Error("empty list");
   return { name: head[1] || texts.title, words };
 }
@@ -53,14 +58,14 @@ function show(list, payload) {
   byID("open").textContent = texts.open;
   byID("open").href = "vysliv://list#" + payload;
   byID("open").hidden = !isApple;
-  byID("words").replaceChildren(...list.words.map(({ headword, translation }) => {
+  byID("words").replaceChildren(...list.words.map(({ headword, translation, language }) => {
     const row = document.createElement("div");
     const term = document.createElement("dt");
     const meaning = document.createElement("dd");
     term.textContent = headword;
     term.lang = "en";
     meaning.textContent = translation;
-    meaning.lang = "uk";
+    meaning.lang = language;
     row.append(term, meaning);
     return row;
   }));
