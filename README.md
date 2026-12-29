@@ -1,6 +1,6 @@
 # YouWords (VySliv)
 
-YouWords, VySliv in Ukrainian and Russian, is a dictionary, a book reader and flashcards for iPhone and iPad: English for Ukrainian and Russian speakers, Polish for Ukrainian speakers.
+YouWords, VySliv in Ukrainian, is a dictionary, a book reader and flashcards for iPhone and iPad: English for Ukrainian and Russian speakers, Polish for Ukrainian speakers.
 
 This repository holds:
 
