@@ -6,12 +6,12 @@ const TEXTS = {
   en: {
     "title": "Word list",
     "words": "Words: ",
-    "open": "Open in VySliv",
-    "hint": "The button works if VySliv is on this iPhone or iPad. If nothing opens, open this page in Safari.",
-    "other": "To add these words to your cards, open this link on an iPhone or iPad with VySliv.",
+    "open": "Open in YouWords",
+    "hint": "The button works if YouWords is on this iPhone or iPad. If nothing opens, open this page in Safari.",
+    "other": "To add these words to your cards, open this link on an iPhone or iPad with YouWords.",
     "bad": "This link has no word list in it. It may have been copied only in part: ask for it again.",
     "old": "This browser is too old for this page. Update it or open the link in another one.",
-    "about": "VySliv is an English dictionary with Ukrainian or Russian translations and flashcards for iPhone and iPad."
+    "about": "YouWords is an English dictionary with Ukrainian or Russian translations and flashcards for iPhone and iPad."
   },
   uk: {
     "title": "\u0421\u043f\u0438\u0441\u043e\u043a \u0441\u043b\u0456\u0432",
@@ -87,7 +87,7 @@ async function load() {
   byID("about").textContent = texts.about;
   for (const id of ["name", "count", "message", "hint", "words"]) byID(id).replaceChildren();
   byID("open").hidden = true;
-  document.title = "VySliv";
+  document.title = "YouWords";
   if (!("DecompressionStream" in window)) {
     byID("message").textContent = texts.old;
     return;

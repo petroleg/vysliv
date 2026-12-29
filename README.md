@@ -1,6 +1,6 @@
-# VySliv
+# YouWords (VySliv)
 
-VySliv is an English-Ukrainian dictionary with flashcards for iPhone and iPad.
+YouWords, VySliv in Ukrainian and Russian, is a dictionary, a book reader and flashcards for iPhone and iPad: English for Ukrainian and Russian speakers, Polish for Ukrainian speakers.
 
 This repository holds:
 
